@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -150,7 +151,13 @@ export function RegionModal({
               {status === "sending" ? "Skickar…" : "Meddela mig"}
             </Button>
             <p className="mt-3 text-center text-xs font-medium text-[var(--color-brand-muted)]">
-              Vi använder bara din e-post för att meddela dig när vi startar.
+              Vi använder bara din e-post för att meddela dig när vi startar.{" "}
+              <Link
+                href="/integritetspolicy"
+                className="underline underline-offset-2 hover:text-[var(--color-brand-primary)]"
+              >
+                Integritetspolicy
+              </Link>
             </p>
           </form>
         )}

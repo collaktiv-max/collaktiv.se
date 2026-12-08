@@ -18,6 +18,9 @@ export function Footer() {
           <Link href="/kontakt" className={chip}>
             Kontakta oss
           </Link>
+          <Link href="/integritetspolicy" className={chip}>
+            Integritetspolicy
+          </Link>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={chip}>
             <InstagramIcon />
             Instagram

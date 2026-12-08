@@ -18,6 +18,10 @@ export const PORTAL_URL: string | null = "https://partner.collaktiv.se";
 
 export const CONTACT_EMAIL = "info@collaktiv.se";
 
+// Bolaget som är personuppgiftsansvarigt (visas i integritetspolicyn).
+export const COMPANY_NAME = "Collaktiv AB";
+export const COMPANY_ORG_NUMBER = "559603-5682";
+
 // Samma länkar som på väntelistan (collaktiv-max/v-ntelista).
 export const INSTAGRAM_URL =
   "https://www.instagram.com/collaktiv?stkn=MTI1cXJ2YnZwd2d0ag==";
