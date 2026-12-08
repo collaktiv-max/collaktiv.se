@@ -1,6 +1,9 @@
 // Samlade inställningar för landningssidan. Byt värdena här när länkarna
 // till väntelistan och företagsportalen är klara – inget annat behöver ändras.
 
+// Sajtens adress, för delningslänkar, sitemap och länkar i mail.
+export const SITE_URL = "https://www.collaktiv.se";
+
 // Regionen där Collaktiv startar först.
 export const PILOT_REGION = "Gävleborg";
 

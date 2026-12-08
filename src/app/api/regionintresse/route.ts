@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { addRegionInterest } from "@/lib/region-interest-db";
 import { isRegion } from "@/lib/regions";
 import { getStorageProblem } from "@/lib/db-env";
+import { sendWaitlistConfirmation } from "@/lib/email";
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const GENERIC_STORAGE_ERROR =
@@ -31,7 +32,16 @@ export async function POST(request: Request) {
   }
 
   try {
-    await addRegionInterest(region, email.trim().toLowerCase());
+    const address = email.trim().toLowerCase();
+    const isNew = await addRegionInterest(region, address);
+    // Bekräftelsemail skickas efter svaret, så att anmälan inte väntar på det.
+    if (isNew) {
+      after(() =>
+        sendWaitlistConfirmation(address, region).catch((err) =>
+          console.error("[regionintresse] kunde inte skicka bekräftelse:", err),
+        ),
+      );
+    }
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (err) {
     console.error("[regionintresse] kunde inte spara anmälan:", err);
