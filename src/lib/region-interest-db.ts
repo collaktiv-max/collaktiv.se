@@ -41,40 +41,36 @@ async function ensureTable() {
   await tableReady;
 }
 
-async function addPostgres(entry: RegionInterest): Promise<boolean> {
+async function addPostgres(entry: RegionInterest) {
   await ensureTable();
   // Samma e-post i samma region sparas bara en gång.
-  const rows = (await sql()`
+  await sql()`
     INSERT INTO region_interest (id, region, email, created_at)
     VALUES (${entry.id}, ${entry.region}, ${entry.email}, ${entry.createdAt})
     ON CONFLICT (region, email) DO NOTHING
-    RETURNING id
-  `) as unknown[];
-  return rows.length > 0;
+  `;
 }
 
 // --- Fallback för lokal utveckling utan databas ---
 
 const DATA_FILE = path.join(process.cwd(), "data", "region-interest.json");
 
-async function addFile(entry: RegionInterest): Promise<boolean> {
+async function addFile(entry: RegionInterest) {
   const entries = await readAllFromFile();
-  if (entries.some((e) => e.region === entry.region && e.email === entry.email)) return false;
+  if (entries.some((e) => e.region === entry.region && e.email === entry.email)) return;
   entries.push(entry);
   await mkdir(path.dirname(DATA_FILE), { recursive: true });
   await writeFile(DATA_FILE, JSON.stringify(entries, null, 2), "utf-8");
-  return true;
 }
 
-/** Sparar anmälan. Returnerar false om e-posten redan fanns i regionen. */
-export async function addRegionInterest(region: Region, email: string): Promise<boolean> {
+export async function addRegionInterest(region: Region, email: string) {
   const entry: RegionInterest = {
     id: randomUUID(),
     region,
     email,
     createdAt: new Date().toISOString(),
   };
-  return databaseUrl ? addPostgres(entry) : addFile(entry);
+  await (databaseUrl ? addPostgres(entry) : addFile(entry));
 }
 
 // --- Läsning och borttagning (för /admin) ---
@@ -154,19 +150,4 @@ export async function addRegionInterestBulk(
     RETURNING id
   `) as unknown[];
   return inserted.length;
-}
-
-/** Tar bort e-postadressen från alla regioner (avregistrering). */
-export async function deleteRegionInterestByEmail(email: string) {
-  if (!databaseUrl) {
-    const entries = await readAllFromFile();
-    await writeFile(
-      DATA_FILE,
-      JSON.stringify(entries.filter((e) => e.email !== email), null, 2),
-      "utf-8",
-    );
-    return;
-  }
-  await ensureTable();
-  await sql()`DELETE FROM region_interest WHERE email = ${email}`;
 }
