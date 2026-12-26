@@ -7,7 +7,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Clock,
   Flame,
   Gift,
   House,
@@ -20,7 +19,7 @@ import {
 // Appen i hero, byggd i kod efter skärmbilder från appen och animerad i en
 // loop som följer hur appen faktiskt fungerar:
 //   1. Man trycker på "Registrera biljett" och skriver in biljetten.
-//   2. Biljetten hamnar bland dem som väntar på kontroll och streaken växer.
+//   2. Poängen för biljetten läggs till direkt och streaken växer.
 //   3. Uppdraget "Registrera en biljett idag" blir klart och ger +5 p.
 // Allt ritas i appens egna mått (393 pt bred, som en iPhone) och skalas ned
 // till telefonen. Tillståndet räknas fram ur hur lång tid loopen har gått.
@@ -30,9 +29,9 @@ const H = 678;
 const TAB_H = 72;
 
 const START_POINTS = 16;
+const TICKET_POINTS = 40; // exempel på poäng för en biljett
 const MISSION_POINTS = 5;
 const GOAL_POINTS = 50; // 16 + 34 kvar, som i skärmbilden
-const START_PENDING = 4;
 const TICKET_NUMBER = "4821 0937 56";
 const PRICE = "36";
 
@@ -54,7 +53,7 @@ const T = {
   loop: 12600,
 };
 const TICK = 50;
-const SCROLL = 380;
+const SCROLL = 330;
 
 const DAYS = ["M", "T", "O", "T", "F", "L", "S"];
 
@@ -115,10 +114,17 @@ export function AppDemo({ width = 266 }: { width?: number }) {
   const toast2 = !reduced && between(t, T.mission + 100, T.toast2Out);
   const fading = t >= T.fade;
 
-  const countProgress = Math.min(1, Math.max(0, (t - T.countUp) / 800));
-  const points = Math.round(START_POINTS + MISSION_POINTS * (1 - Math.pow(1 - countProgress, 3)));
+  // Poängen räknas upp i två steg: först för biljetten, sedan för uppdraget.
+  const ease = (from: number, ms: number) => {
+    const p = Math.min(1, Math.max(0, (t - from) / ms));
+    return 1 - Math.pow(1 - p, 3);
+  };
+  const points = Math.round(
+    START_POINTS +
+      TICKET_POINTS * ease(T.formOut + 300, 1000) +
+      MISSION_POINTS * ease(T.countUp, 800),
+  );
   const streak = registered ? 2 : 1;
-  const pending = START_PENDING + (registered ? 1 : 0);
 
   return (
     <div
@@ -134,9 +140,9 @@ export function AppDemo({ width = 266 }: { width?: number }) {
         <div className="absolute inset-x-0 top-0 overflow-hidden" style={{ height: H - TAB_H }}>
           <div
             className="relative transition-transform duration-[900ms] ease-in-out"
-            style={{ height: 1000, transform: `translateY(${scrolled ? -SCROLL : 0}px)` }}
+            style={{ height: 950, transform: `translateY(${scrolled ? -SCROLL : 0}px)` }}
           >
-            <HomeTop points={points} streak={streak} pending={pending} pressHome={pressHome} />
+            <HomeTop points={points} streak={streak} pressHome={pressHome} />
             <StreakCard streak={streak} />
             <Missions done={missionDone} />
           </div>
@@ -161,7 +167,7 @@ export function AppDemo({ width = 266 }: { width?: number }) {
         {/* ---------- Aviseringar ---------- */}
         <Toast show={toast1}>
           <span className="text-[14px] font-bold">Biljett registrerad</span>
-          <span className="text-[13px] font-semibold text-white/70">· kontrolleras i natt</span>
+          <span className="text-[14px] font-extrabold text-[#8fd34f]">+{TICKET_POINTS} p</span>
         </Toast>
         <Toast show={toast2}>
           <span className="text-[14px] font-bold">Uppdrag klart</span>
@@ -175,12 +181,10 @@ export function AppDemo({ width = 266 }: { width?: number }) {
 function HomeTop({
   points,
   streak,
-  pending,
   pressHome,
 }: {
   points: number;
   streak: number;
-  pending: number;
   pressHome: boolean;
 }) {
   const goalProgress = Math.min(1, points / GOAL_POINTS);
@@ -234,22 +238,16 @@ function HomeTop({
         />
       </div>
       <p className="absolute inset-x-0 top-[228px] text-center text-[12.5px] font-semibold text-[#5b6b64]">
-        {GOAL_POINTS - points} p kvar till ditt mål:{" "}
+        {points >= GOAL_POINTS ? (
+          <span className="font-extrabold text-[#2e6a4c]">Mål uppnått: </span>
+        ) : (
+          <>{GOAL_POINTS - points} p kvar till ditt mål: </>
+        )}
         <span className="font-extrabold text-[#0f2a1f]">Gratis Pizza</span>
       </p>
 
-      <div className="absolute left-1/2 top-[257px] flex h-[43px] -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#a3d65f] px-[15px]">
-        <Clock className="h-[15px] w-[15px]" strokeWidth={2.4} />
-        <span className="text-[13px] font-extrabold">
-          <span key={pending} className="inline-block motion-safe:animate-[pop_0.4s_ease-out]">
-            {pending}
-          </span>{" "}
-          biljetter väntar på kontroll · 0 p
-        </span>
-      </div>
-
       <div
-        className={`absolute left-5 top-[328px] flex h-[55px] w-[353px] items-center justify-center gap-3 rounded-[18px] bg-[#33694d] text-white shadow-[0_10px_22px_-10px_rgba(15,42,31,0.6)] transition-transform duration-150 ${
+        className={`absolute left-5 top-[278px] flex h-[55px] w-[353px] items-center justify-center gap-3 rounded-[18px] bg-[#33694d] text-white shadow-[0_10px_22px_-10px_rgba(15,42,31,0.6)] transition-transform duration-150 ${
           pressHome ? "scale-[0.96]" : "scale-100"
         }`}
       >
@@ -263,7 +261,7 @@ function HomeTop({
 
 function StreakCard({ streak }: { streak: number }) {
   return (
-    <div className="absolute left-5 top-[411px] h-[200px] w-[353px] rounded-[22px] border-[1.5px] border-[#dfe9e4] bg-white">
+    <div className="absolute left-5 top-[361px] h-[200px] w-[353px] rounded-[22px] border-[1.5px] border-[#dfe9e4] bg-white">
       <div className="absolute left-[22px] top-[36px] flex items-center gap-3">
         <Flame className="h-[22px] w-[22px] fill-[#f0803c] text-[#f0803c]" />
         <span className="text-[17px] font-extrabold">
@@ -323,13 +321,13 @@ function Missions({ done }: { done: boolean }) {
 
   return (
     <>
-      <p className="absolute left-5 top-[640px] text-[20px] font-extrabold">Uppdrag</p>
-      <span className="absolute right-5 top-[644px] flex items-center gap-0.5 text-[14px] font-bold text-[#2e6a4c]">
+      <p className="absolute left-5 top-[590px] text-[20px] font-extrabold">Uppdrag</p>
+      <span className="absolute right-5 top-[594px] flex items-center gap-0.5 text-[14px] font-bold text-[#2e6a4c]">
         Visa alla <ChevronRight className="h-4 w-4" strokeWidth={2.4} />
       </span>
 
       <div
-        className={`${card} top-[686px] h-[92px] ${done ? "border-[#8fd34f] bg-[#f6fbf2]" : "border-[#dfe9e4]"}`}
+        className={`${card} top-[636px] h-[92px] ${done ? "border-[#8fd34f] bg-[#f6fbf2]" : "border-[#dfe9e4]"}`}
       >
         <span className={icon}>
           <Ticket className="h-[21px] w-[21px]" strokeWidth={2} />
@@ -350,7 +348,7 @@ function Missions({ done }: { done: boolean }) {
         )}
       </div>
 
-      <div className={`${card} top-[788px] h-[100px] border-[#dfe9e4]`}>
+      <div className={`${card} top-[738px] h-[100px] border-[#dfe9e4]`}>
         <span className={icon}>
           <Ticket className="h-[21px] w-[21px]" strokeWidth={2} />
         </span>
@@ -372,7 +370,7 @@ function Missions({ done }: { done: boolean }) {
         <span className={pill}>+5 p</span>
       </div>
 
-      <div className={`${card} top-[898px] h-[88px] border-[#dfe9e4]`}>
+      <div className={`${card} top-[848px] h-[88px] border-[#dfe9e4]`}>
         <span className={icon}>
           <Gift className="h-[21px] w-[21px]" strokeWidth={2} />
         </span>
@@ -413,8 +411,7 @@ function TicketForm({
         <span className="text-[19px] font-extrabold">Skriv in biljetten</span>
       </div>
       <p className="absolute left-5 right-5 top-[78px] text-[14.5px] font-medium leading-relaxed text-[#5b6b64]">
-        Fyll i uppgifterna från biljetten – bra om bilden inte går att läsa. Vi kontrollerar den i
-        natt.
+        Fyll i uppgifterna från biljetten – bra om bilden inte går att läsa.
       </p>
 
       <p className={`${label} top-[168px]`}>Biljettnummer</p>
