@@ -50,7 +50,7 @@ function WaitlistForm() {
     return (
       <div
         role="status"
-        className="mx-auto mt-6 flex max-w-[520px] items-start gap-3 rounded-3xl border border-[var(--color-brand-border)] bg-white p-5 text-left shadow-[0_16px_40px_-24px_rgba(15,42,31,0.4)] lg:mx-0 lg:mt-7"
+        className="mx-auto mt-6 flex max-w-[520px] items-start gap-3 rounded-3xl lg:max-w-none border border-[var(--color-brand-border)] bg-white p-5 text-left shadow-[0_16px_40px_-24px_rgba(15,42,31,0.4)] lg:mx-0 lg:mt-7"
       >
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--color-brand-primary)] text-white">
           <Check className="h-5 w-5" strokeWidth={3} />
@@ -68,7 +68,7 @@ function WaitlistForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto mt-6 max-w-[520px] rounded-3xl border border-[var(--color-brand-border)] bg-white p-4 text-left shadow-[0_16px_40px_-24px_rgba(15,42,31,0.4)] sm:p-5 lg:mx-0 lg:mt-7"
+      className="mx-auto mt-6 max-w-[520px] rounded-3xl border lg:max-w-none border-[var(--color-brand-border)] bg-white p-4 text-left shadow-[0_16px_40px_-24px_rgba(15,42,31,0.4)] sm:p-5 lg:mx-0 lg:mt-7"
     >
       <p className="text-[15px] font-extrabold">Få besked när appen startar där du bor</p>
       <div className="mt-3 grid gap-2.5 sm:grid-cols-[170px_1fr]">
@@ -135,7 +135,7 @@ function BusinessCard() {
     "group inline-flex items-center justify-center gap-2.5 rounded-full bg-[var(--color-brand-primary)] px-6 py-3.5 text-base font-bold text-white transition hover:bg-[var(--color-brand-primary-hover)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--color-brand-accent)]";
 
   return (
-    <div className="mx-auto grid max-w-[858px] items-center gap-5 rounded-[20px] border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-secondary)] p-[22px] md:grid-cols-[1fr_auto] md:gap-8 md:rounded-3xl md:px-8 md:py-7">
+    <div className="mx-auto grid max-w-[858px] lg:mx-0 lg:max-w-[calc(100%-338px)] items-center gap-5 rounded-[20px] border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-secondary)] p-[22px] md:grid-cols-[1fr_auto] md:gap-8 md:rounded-3xl md:px-8 md:py-7">
       <div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-brand-primary)]/10 py-1 pl-1 pr-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.08em] text-[var(--color-brand-primary)]">
           <span className="h-[13px] w-[13px] rounded-full bg-[var(--color-brand-primary)] shadow-[inset_0_0_0_3.5px_var(--color-brand-secondary)]" />
@@ -173,7 +173,7 @@ export function Hero() {
   return (
     <>
       <section className="relative overflow-hidden bg-gradient-to-b from-[var(--color-brand-secondary)] to-white">
-        <Container className="grid items-center gap-12 pb-8 pt-8 sm:pt-14 lg:grid-cols-[minmax(0,520px)_290px] lg:justify-center lg:gap-12 lg:pb-12 lg:pt-16">
+        <Container className="grid items-center gap-12 pb-8 pt-8 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-12 lg:pb-12 lg:pt-16">
           <div className="animate-slide-up text-center lg:text-left">
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--color-brand-primary)] bg-white py-1 pl-1.5 pr-3.5 text-[11.5px] font-extrabold uppercase tracking-[0.08em] text-[var(--color-brand-primary)] sm:text-xs">
               <span className="h-3.5 w-3.5 rounded-full bg-[var(--color-brand-primary)] shadow-[inset_0_0_0_4px_white]" />
