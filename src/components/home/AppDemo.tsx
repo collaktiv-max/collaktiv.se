@@ -512,3 +512,15 @@ function Toast({ show, children }: { show: boolean; children: ReactNode }) {
     </div>
   );
 }
+
+// Den animerade appen i en telefonram med ett grönt sken bakom.
+export function AnimatedPhone({ className = "" }: { className?: string }) {
+  return (
+    <div className={`relative justify-center ${className}`} aria-hidden="true">
+      <div className="absolute inset-[6%_2%] rounded-full bg-[radial-gradient(circle,rgba(143,211,79,0.35),transparent_65%)]" />
+      <div className="relative w-[290px] rounded-[46px] bg-[var(--color-brand-ink)] p-3 shadow-[0_30px_60px_-25px_rgba(15,42,31,0.6)]">
+        <AppDemo width={266} />
+      </div>
+    </div>
+  );
+}

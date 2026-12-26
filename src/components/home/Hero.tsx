@@ -4,7 +4,7 @@ import { useId, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { AppDemo } from "./AppDemo";
+import { AnimatedPhone } from "./AppDemo";
 import { PILOT_REGION, PORTAL_URL } from "@/lib/config";
 import { REGIONS } from "@/lib/regions";
 
@@ -203,13 +203,9 @@ export function Hero() {
             </ul>
           </div>
 
-          {/* Appen i en telefon, animerad – bara på dator, på mobil tar den för stor plats. */}
-          <div className="relative hidden justify-center lg:flex" aria-hidden="true">
-            <div className="absolute inset-[6%_2%] rounded-full bg-[radial-gradient(circle,rgba(143,211,79,0.35),transparent_65%)]" />
-            <div className="relative w-[290px] rounded-[46px] bg-[var(--color-brand-ink)] p-3 shadow-[0_30px_60px_-25px_rgba(15,42,31,0.6)]">
-              <AppDemo width={266} />
-            </div>
-          </div>
+          {/* Appen i en telefon, animerad – bara på dator. På mobil visas den
+              längre ned, i avsnittet om appen. */}
+          <AnimatedPhone className="hidden lg:flex" />
         </Container>
       </section>
 
