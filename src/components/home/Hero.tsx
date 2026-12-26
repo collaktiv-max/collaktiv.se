@@ -173,7 +173,7 @@ export function Hero() {
   return (
     <>
       <section className="relative overflow-hidden bg-gradient-to-b from-[var(--color-brand-secondary)] to-white">
-        <Container className="grid items-center gap-12 pb-8 pt-8 sm:pt-14 lg:grid-cols-[minmax(0,620px)_290px] lg:justify-start lg:gap-12 lg:pb-12 lg:pt-16">
+        <Container className="grid items-center gap-12 pb-8 pt-8 sm:pt-14 lg:grid-cols-[minmax(0,620px)_290px] lg:justify-start lg:gap-24 lg:pb-12 lg:pt-16">
           <div className="animate-slide-up text-center lg:text-left">
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--color-brand-primary)] bg-white py-1 pl-1.5 pr-3.5 text-[11.5px] font-extrabold uppercase tracking-[0.08em] text-[var(--color-brand-primary)] sm:text-xs">
               <span className="h-3.5 w-3.5 rounded-full bg-[var(--color-brand-primary)] shadow-[inset_0_0_0_4px_white]" />
