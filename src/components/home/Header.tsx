@@ -1,30 +1,26 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
+import { PORTAL_URL } from "@/lib/config";
+import { MenuButton, type MenuLink } from "./MenuButton";
 
-const links = [
+const links: MenuLink[] = [
   { href: "/om-oss", label: "Om oss" },
   { href: "/kontakt", label: "Kontakta oss" },
+  PORTAL_URL
+    ? { href: PORTAL_URL, label: "För företag", external: true }
+    : { href: "/kontakt", label: "För företag" },
+  { href: "/integritetspolicy", label: "Integritetspolicy" },
 ];
 
 export function Header() {
   return (
-    <header className="border-b border-[var(--color-brand-border)] bg-white">
+    <header className="relative z-40 border-b border-[var(--color-brand-border)] bg-white">
       <Container className="flex h-16 items-center justify-between sm:h-20">
         <Link href="/" aria-label="Collaktiv – startsida">
           <Logo />
         </Link>
-        <nav className="flex items-center gap-5 sm:gap-8">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="text-sm font-bold text-[var(--color-brand-ink)]/80 transition hover:text-[var(--color-brand-primary)]"
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
+        <MenuButton links={links} />
       </Container>
     </header>
   );

@@ -135,7 +135,7 @@ function BusinessCard() {
     "group inline-flex items-center justify-center gap-2.5 rounded-full bg-[var(--color-brand-primary)] px-6 py-3.5 text-base font-bold text-white transition hover:bg-[var(--color-brand-primary-hover)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--color-brand-accent)]";
 
   return (
-    <div className="mx-auto grid max-w-[858px] lg:mx-0 lg:max-w-[958px] items-center gap-5 rounded-[20px] border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-secondary)] p-[22px] md:grid-cols-[1fr_auto] md:gap-8 md:rounded-3xl md:px-8 md:py-7">
+    <div className="mx-auto grid max-w-[760px] items-center gap-5 rounded-[20px] border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-secondary)] p-[22px] md:grid-cols-[1fr_auto] md:gap-8 md:rounded-3xl md:px-8 md:py-7">
       <div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-brand-primary)]/10 py-1 pl-1 pr-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.08em] text-[var(--color-brand-primary)]">
           <span className="h-[13px] w-[13px] rounded-full bg-[var(--color-brand-primary)] shadow-[inset_0_0_0_3.5px_var(--color-brand-secondary)]" />
