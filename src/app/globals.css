@@ -91,3 +91,18 @@ body {
     transition: none;
   }
 }
+
+/* Liten studs när en siffra eller bock dyker upp (se AppDemo.tsx). */
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
