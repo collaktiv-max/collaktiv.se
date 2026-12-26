@@ -135,7 +135,7 @@ function BusinessCard() {
     "group inline-flex items-center justify-center gap-2.5 rounded-full bg-[var(--color-brand-primary)] px-6 py-3.5 text-base font-bold text-white transition hover:bg-[var(--color-brand-primary-hover)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--color-brand-accent)]";
 
   return (
-    <div className="grid items-center gap-5 rounded-[20px] border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-secondary)] p-[22px] md:grid-cols-[1fr_auto] md:gap-8 md:rounded-3xl md:px-9 md:py-[30px]">
+    <div className="mx-auto grid max-w-[858px] items-center gap-5 rounded-[20px] border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-secondary)] p-[22px] md:grid-cols-[1fr_auto] md:gap-8 md:rounded-3xl md:px-8 md:py-7">
       <div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-brand-primary)]/10 py-1 pl-1 pr-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.08em] text-[var(--color-brand-primary)]">
           <span className="h-[13px] w-[13px] rounded-full bg-[var(--color-brand-primary)] shadow-[inset_0_0_0_3.5px_var(--color-brand-secondary)]" />
@@ -145,12 +145,12 @@ function BusinessCard() {
           Gör resenärer till era{" "}
           <span className="text-[var(--color-brand-primary)]">nya stamkunder</span>
         </h2>
-        <p className="mt-2 max-w-[56ch] text-[14.5px] font-semibold leading-relaxed text-[var(--color-brand-muted)] md:text-[15.5px]">
+        <p className="mt-2 max-w-[48ch] text-[14.5px] font-semibold leading-relaxed text-[var(--color-brand-muted)] md:text-[15.5px]">
           Nå tusentals lokala resenärer! Lägg upp ett erbjudande, få nya kunder in i butiken, med
           ständig synlighet och tydlig statistik.
         </p>
       </div>
-      <div className="flex flex-col gap-3 md:min-w-[220px]">
+      <div className="flex flex-col gap-3 md:min-w-[200px]">
         {PORTAL_URL ? (
           <a href={PORTAL_URL} className={ctaClass}>
             {cta}
@@ -173,7 +173,7 @@ export function Hero() {
   return (
     <>
       <section className="relative overflow-hidden bg-gradient-to-b from-[var(--color-brand-secondary)] to-white">
-        <Container className="grid items-center gap-12 pb-8 pt-8 sm:pt-14 lg:grid-cols-[1.1fr_0.9fr] lg:pb-12 lg:pt-16">
+        <Container className="grid items-center gap-12 pb-8 pt-8 sm:pt-14 lg:grid-cols-[minmax(0,520px)_290px] lg:justify-center lg:gap-12 lg:pb-12 lg:pt-16">
           <div className="animate-slide-up text-center lg:text-left">
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--color-brand-primary)] bg-white py-1 pl-1.5 pr-3.5 text-[11.5px] font-extrabold uppercase tracking-[0.08em] text-[var(--color-brand-primary)] sm:text-xs">
               <span className="h-3.5 w-3.5 rounded-full bg-[var(--color-brand-primary)] shadow-[inset_0_0_0_4px_white]" />
